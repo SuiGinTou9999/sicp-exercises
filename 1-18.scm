@@ -1,0 +1,10 @@
+(define	(evenp x) (= (remainder x 2) 0))
+(define (double x) (* x 2))
+(define (halve x) (/ x 2))
+
+(define	(hlf* c a b)
+				(cond	((= b 0) c)
+							((evenp b) (hlf* c (double a) (halve b)))
+							(else (hlf* (+ c a) a (- b 1)))))
+				(define	(lf* a b)
+								(hlf* 0 a b))

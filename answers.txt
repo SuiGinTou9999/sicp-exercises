@@ -1,0 +1,14 @@
+,l /mnt/shared/prgm/lab/scm/1-28.scm
+(timed-prime-test
+
+==1.6==
+The program hangs. This happens because new-if will evaluate the value of the
+alternative expression even if the predicate is true, unlike builtin if.
+Because evaluation is recursive here, evaluation will continue indefinitely,
+as new-if will continue to recuse regardless of the truth state of the base
+case.
+==1.21==
+199, 1999, and 7 respectively.
+==1.34==
+(f f) -> (f 2) -> (2 2)
+

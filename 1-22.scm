@@ -1,0 +1,43 @@
+(use-modules (srfi srfi-19))
+(define (time-full)
+	(+	(time-second (current-time time-tai))
+			(* 1e-9 (time-nanosecond (current-time time-tai)))))
+
+(define (square a) (* a a))
+
+(define (prime? n)
+	(= n (smallest-divisor n)))
+(define (smallest-divisor n)
+	(find-divisor n 2))
+(define (find-divisor n test-divisor)
+	(cond ((> (square test-divisor) n) n)
+				((divides? test-divisor n) test-divisor)
+				(else (find-divisor n (+ 1 test-divisor)))))
+(define (divides? a b) (= (remainder b a) 0))
+
+
+
+(define (timed-prime-test n)
+	(newline)
+	(display n)
+	(start-prime-test n (time-full)))
+(define (start-prime-test n start-time)
+	(if (prime? n)
+		(report-prime n (- (time-full) start-time))))
+(define (report-prime n elapsed-time)
+	(display " *** ")
+	(display elapsed-time))
+
+(define (search-for-primes cur last start-time)
+	(if (<= cur last)
+		((timed-prime-test cur)
+			(search-for-primes (+ 2 cur) last start-time))
+		(	(newline)
+		 	(display "RUNTIME: ")
+			(display (- (time-full)
+									start-time))
+			(newline))))
+
+(timed-prime-test (+ 79 1e7))
+(timed-prime-test (+ 33 1e6))
+(newline)

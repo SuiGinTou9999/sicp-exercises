@@ -1,0 +1,25 @@
+(define (average a b) (/ (+ a b) 2))
+
+(define (fixed-point f first-guess)
+	(define (close-enough? a b)
+		(< (abs (- a b)) 1e-5))
+	(define	(try guess)
+		(let	((next (f guess)))
+					(display next)
+					(newline)
+					(if (close-enough? guess next)
+							next
+							(try next))))
+	(try first-guess))
+
+(define (fixed-point-avg-damping f first-guess)
+	(define (close-enough? a b)
+		(< (abs (- a b)) 1e-5))
+	(define	(try guess)
+		(let	((next (average guess (f guess))))
+					(display next)
+					(newline)
+					(if (close-enough? guess next)
+							next
+							(try next))))
+	(try first-guess))
